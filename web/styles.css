@@ -1,0 +1,403 @@
+:root {
+  --bg: #e7eef2;
+  --card: #ffffff;
+  --ink: #15202b;
+  --muted: #5c6d7c;
+  --line: #d5e0e7;
+  --accent: #0c5c63;
+  --accent-soft: #e5f3f4;
+  --warn-bg: #f8ebe3;
+  --warn: #9a3412;
+  --shadow: 0 1px 2px rgba(21, 32, 43, 0.05), 0 10px 28px rgba(21, 32, 43, 0.06);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 280px at 0% -40px, #d3e7ea, transparent 60%),
+    var(--bg);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+.shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
+}
+
+.top {
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.2rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.85rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1rem 0.85rem;
+}
+
+.stat b {
+  display: block;
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 340px;
+  gap: 0.75rem;
+  align-items: stretch;
+  height: calc(100vh - 220px);
+  min-height: 520px;
+}
+
+.panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.panel-head {
+  margin-bottom: 0.75rem;
+}
+
+.note, #status {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.filter-fields {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.filters label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+input, select, button {
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  color: var(--ink);
+  background: #f7fafb;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+#clear-country {
+  padding: 0.5rem 0.7rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#map {
+  flex: 1;
+  min-height: 280px;
+  overflow: hidden;
+  background: #d9e3e8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.directory {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#list {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0 0.15rem 0 0;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  overflow: auto;
+  flex: 1;
+}
+
+#list button {
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  background: #f8fbfb;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+#list button:hover {
+  background: #fff;
+  border-color: #8eb8bb;
+}
+
+.row-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: center;
+}
+
+.name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pill.project {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+#list button.humane {
+  border-left: 4px solid var(--accent);
+  background: #f3fafa;
+}
+
+.empty {
+  padding: 0.75rem 0.2rem;
+  color: var(--muted);
+}
+
+dialog {
+  width: min(38rem, calc(100vw - 2rem));
+  padding: 1.35rem 1.4rem 1.2rem;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(21, 32, 43, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(21, 32, 43, 0.45);
+}
+
+#profile-body {
+  padding-right: 4.5rem;
+}
+
+dialog h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.type-label {
+  display: inline-block;
+  margin: 0 0 0.8rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.gap, .flag {
+  margin: 0 0 0.55rem;
+}
+
+.flag {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+dialog dl {
+  margin: 0.4rem 0 0.9rem;
+}
+
+dt {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0.1rem 0 0;
+}
+
+dialog a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+#close-profile {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.4rem 0.7rem;
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .board {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  .filters {
+    grid-column: 1 / -1;
+  }
+
+  .filter-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #clear-country {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .map-panel, .directory {
+    min-height: 480px;
+    max-height: 70vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 1rem 0.85rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .filter-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel, .directory {
+    max-height: none;
+    min-height: 0;
+  }
+
+  #map {
+    min-height: 300px;
+  }
+
+  #list {
+    max-height: 28rem;
+  }
+
+  #profile-body {
+    padding-right: 0;
+    padding-top: 2.2rem;
+  }
+}

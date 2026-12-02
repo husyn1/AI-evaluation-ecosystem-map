@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Evaluation Ecosystem Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Humane Intelligence</p>
+        <h1>AI Evaluation Ecosystem</h1>
+        <p class="lede">Who evaluates AI, where they are based, and how they work. The directory has the same records as the map.</p>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <article class="stat">
+        <b id="stat-shown">–</b>
+        <span>Organizations in view</span>
+      </article>
+      <article class="stat">
+        <b id="stat-countries">–</b>
+        <span>Countries on the map</span>
+      </article>
+      <article class="stat">
+        <b id="stat-unpinned">–</b>
+        <span>No headquarters pin</span>
+      </article>
+      <article class="stat">
+        <b id="stat-duplicates">–</b>
+        <span>Possible duplicates</span>
+      </article>
+    </section>
+
+    <div class="board">
+      <aside class="panel filters">
+        <h2>Filters</h2>
+        <div class="filter-fields">
+          <label for="search">Search names
+            <input id="search" type="search" placeholder="Organization name">
+          </label>
+          <label for="type-filter">Organization type
+            <select id="type-filter">
+              <option value="">All types</option>
+            </select>
+          </label>
+          <label for="method-filter">Evaluation method
+            <select id="method-filter">
+              <option value="">All methods</option>
+            </select>
+          </label>
+          <label for="focus-filter">Focus area
+            <select id="focus-filter">
+              <option value="">All focus areas</option>
+            </select>
+          </label>
+          <label for="coverage-filter">Geographic coverage
+            <select id="coverage-filter">
+              <option value="">All coverage</option>
+            </select>
+          </label>
+          <button type="button" id="clear-country" hidden>Show all countries</button>
+        </div>
+      </aside>
+
+      <section class="panel map-panel">
+        <div class="panel-head">
+          <h2>Headquarters</h2>
+          <p id="map-context" class="note">A pin is the headquarters country. Coverage is on the profile.</p>
+        </div>
+        <div id="map" role="region" aria-label="Headquarters by country"></div>
+      </section>
+
+      <section class="panel directory">
+        <div class="panel-head">
+          <h2>Directory</h2>
+          <p id="status" aria-live="polite"></p>
+        </div>
+        <ul id="list"></ul>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="profile" aria-labelledby="profile-title">
+    <div id="profile-body"></div>
+    <button type="button" id="close-profile">Close</button>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
